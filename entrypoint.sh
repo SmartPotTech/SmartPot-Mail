@@ -7,10 +7,10 @@ set -eu
 : "${MAILPIT_UI_PASSWORD:?Missing MAILPIT_UI_PASSWORD to protect the web UI}"
 
 for secret in "$MAIL_PASSWORD" "$MAILPIT_UI_PASSWORD"; do
-  if [ "${#secret}" -lt 12 ]; then
-    echo "Mailpit passwords must be at least 12 characters long."
-    exit 1
-  fi
+	if [ "${#secret}" -lt 12 ]; then
+		echo "Mailpit passwords must be at least 12 characters long."
+		exit 1
+	fi
 done
 
 # Mailpit lee las credenciales del entorno; así no quedan en archivos ni en los logs.
